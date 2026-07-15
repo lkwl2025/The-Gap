@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE GAP - The Aesthetic Dandelion Sphere</title>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <div id="auth-screen" class="overlay-screen">
+        <div class="input-card" style="text-align:center;">
+            <h2 style="margin-bottom: 5px;">THE GAP</h2>
+            <p class="input-sub" style="margin-bottom: 25px;">나만의 진심을 기록할 공간입니다.</p>
+            
+            <div class="form-group" style="text-align:left;">
+                <input type="text" id="auth-id" placeholder="아이디를 입력하세요" style="width:100%; margin-bottom:10px; padding:12px; box-sizing:border-box; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 8px; font-family: 'Pretendard', sans-serif;">
+                <input type="password" id="auth-pw" placeholder="비밀번호를 입력하세요" style="width:100%; margin-bottom:10px; padding:12px; box-sizing:border-box; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 8px; font-family: 'Pretendard', sans-serif;">
+            </div>
+            
+            <p id="auth-message" style="font-size: 13px; min-height: 18px; margin-bottom: 20px;"></p>
+            
+            <div class="btn-group">
+                <button id="signup-btn" style="background: rgba(255,255,255,0.1);">회원가입</button>
+                <button id="login-btn">로그인</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="opening-screen" class="overlay-screen hidden">
+        <div class="campaign-container">
+            <p class="campaign-text" id="campaign-text">
+                매일의 진심을 기록해 보세요.<br>
+                시간이 지나 생각이 바뀌면 일기를 수정해 보세요.<br>
+                변하지 않은 진심은 빛나고, 수정된 기억들은 바람에 흩어집니다.
+            </p>
+            <p class="click-hint">[ 화면을 클릭하여 홀씨를 날려보내고 시작하세요 ]</p>
+        </div>
+    </div>
+
+    <div id="input-screen" class="overlay-screen hidden">
+        <div class="input-card" id="input-content">
+            <h2 id="input-title">일기 기록</h2>
+            <p class="input-sub">매일의 기록을 남기세요. (최대 3문장, 수정 시 3어절 제한)</p>
+            <div class="form-group">
+                <label>오늘의 기록</label>
+                <textarea id="diary-input" maxlength="150" placeholder="일기를 작성하거나 기존 내용을 수정해보세요."></textarea>
+                <div class="char-count">
+                    <span id="word-diff-container" style="display:none; color:#b4f082;">수정된 어절: <span id="word-diff-count" style="font-weight:bold;">0</span> / 3 &nbsp;|&nbsp; </span>
+                    <span id="sentence-count" style="font-weight:bold;">0</span> / 3 문장 &nbsp;|&nbsp; 
+                    <span id="diary-count">0</span> / 150 자
+                </div>
+            </div>
+            <div class="btn-group">
+                <button id="cancel-btn">취소</button>
+                <button id="submit-btn" disabled>기록하기</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-ui" class="hidden">
+        <div class="hud-top-left">
+            <div class="logo">THE GAP</div>
+            <div class="month-nav">
+                <button id="prev-month">◀</button>
+                <span id="current-month-display"></span>
+                <button id="next-month">▶</button>
+            </div>
+            <button id="wind-action-btn">바람 불기 🌬️</button>
+        </div>
+        
+        <div class="calendar-container">
+            <div class="cal-header">Memory Tracker (30 Slots)</div>
+            <div class="cal-grid" id="calendar-grid"></div>
+        </div>
+
+        <div id="html-hud" class="html-hud hidden">
+            <div class="hud-date" id="hud-date-display"></div>
+            <div class="hud-label">최초의 기록 (변하지 않은 진심)</div>
+            <div class="hud-content highlight" id="hud-original"></div>
+            <div class="hud-label mt">현재의 기록 (수정된 모습)</div>
+            <div class="hud-content" id="hud-current"></div>
+        </div>
+    </div>
+
+    <script src="sketch.js"></script>
+</body>
+</html>
